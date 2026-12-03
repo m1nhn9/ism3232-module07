@@ -66,6 +66,24 @@ def all_orders(db_file):
     return query_all(db_file, "SELECT * FROM print_orders ORDER BY order_id")
 
 
+def status_report(db_file):
+    """Count print orders by status for the Staff tab."""
+    return query_all(
+        db_file,
+        "SELECT status, COUNT(*) AS orders FROM print_orders GROUP BY status ORDER BY status",
+    )
+
+
+def all_services(db_file):
+    """List service prices and billing units for the staff price editor."""
+    return query_all(db_file, "SELECT * FROM services ORDER BY name")
+
+
+def set_service_price(db_file, name, price):
+    """Change the price of the selected service without changing other rows."""
+    change(db_file, "UPDATE services SET price = ? WHERE name = ?", (price, name))
+
+
 def add_change_request(db_file, order_id, new_value):
     """File a waiting pickup request; do not change the order."""
     return change(

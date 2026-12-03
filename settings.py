@@ -1,7 +1,9 @@
 # Author: Minh Nguyen
 """Business facts and local model settings."""
 
-DB_FILE = "campus_print_desk.db"
+import os
+
+DB_FILE = os.environ.get("CAMPUS_PRINT_DB", "campus_print_desk.db")
 MODEL_NAME = "granite4.1:3b"
 
 INSTRUCTIONS = """You are Piper, an assistant for Campus Print Desk.

@@ -37,6 +37,32 @@ def test_services_include_price_units(tmp_path):
     assert database.find_service(db, "unknown") is None
 
 
+def test_status_report_counts_orders(tmp_path):
+    db = make_db(tmp_path)
+    assert database.status_report(db) == [
+        {"status": "processing", "orders": 2},
+        {"status": "queued", "orders": 1},
+        {"status": "ready", "orders": 2},
+    ]
+
+
+def test_edit_service_price_keeps_cents_and_persists(tmp_path):
+    db = make_db(tmp_path)
+    database.set_service_price(db, "color printing", 0.75)
+    database.create_tables(db)
+    assert database.find_service(db, "color printing")["price"] == 0.75
+
+
+def test_edit_service_price_leaves_other_rows_unchanged(tmp_path):
+    db = make_db(tmp_path)
+    before = database.all_services(db)
+    database.set_service_price(db, "color printing", 0.75)
+    after = database.all_services(db)
+    assert [r for r in after if r["name"] != "color printing"] == [
+        r for r in before if r["name"] != "color printing"
+    ]
+
+
 def test_change_requests_get_numbers_and_wait(tmp_path):
     db = make_db(tmp_path)
     assert database.add_change_request(db, "P101", "2026-12-01") == 1
