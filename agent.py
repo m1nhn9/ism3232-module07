@@ -31,7 +31,10 @@ class SupportChatbot:
         """Record the user's message, choose a reply, record it, and return it."""
         # Do not store or send messages containing payment topics or card-like numbers.
         if self.needs_human(user_message.lower()) or CARD_NUMBER.search(user_message):
-            reply = "Please contact print-desk staff. Do not enter payment card details here."
+            reply = (
+                "Please contact a human agent on the print-desk staff. "
+                "Do not enter payment card details here."
+            )
             self.history.append({"role": "assistant", "content": reply})
             return reply
         # Record the customer's words before asking the model.
