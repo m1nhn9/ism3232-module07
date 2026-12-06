@@ -41,6 +41,17 @@ def create_tables(db_file):
     conn.close()
 
 
+def reset_database(db_file):
+    """Rebuild the evaluation database from the sample data in schema.sql."""
+    conn = sqlite3.connect(db_file)
+    conn.execute("DROP TABLE IF EXISTS change_requests")
+    conn.execute("DROP TABLE IF EXISTS services")
+    conn.execute("DROP TABLE IF EXISTS print_orders")
+    conn.commit()
+    conn.close()
+    create_tables(db_file)
+
+
 def find_order(db_file, order_id):
     """Return the print order with this exact ID, or None."""
     return query_one(
