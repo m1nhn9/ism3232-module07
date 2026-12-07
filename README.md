@@ -1,6 +1,8 @@
 # Campus Print Desk Support Agent
 
-[![Demo video](https://img.youtube.com/vi/VIDEO_ID/0.jpg)](https://www.youtube.com/watch?v=VIDEO_ID)
+[![Demo video](https://img.youtube.com/vi/wnmufcYYfp0/0.jpg)](https://www.youtube.com/watch?v=wnmufcYYfp0)
+
+[Watch the demo on YouTube](https://www.youtube.com/watch?v=wnmufcYYfp0)
 
 ## What it does
 
